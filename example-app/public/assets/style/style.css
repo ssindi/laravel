@@ -1,0 +1,182 @@
+body {
+    padding: 0px;
+    margin: 0px;
+}
+
+/* .container {
+    max-width: 1024px;
+    background-color: aquamarine;
+    margin: 0px auto;
+} */
+
+img {
+    max-width: 300px;
+}
+
+.container1 {
+    background-color: aliceblue;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.container2 {
+    background-color: cadetblue;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.container3 {
+    background-color: turquoise;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.container4 {
+    background-color: steelblue;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.container5 {
+    background-color: skyblue;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.container6 {
+    background-color: cornflowerblue;
+    max-width: 1024px;
+    margin: 0px auto;
+}
+
+.nav-bar {
+    background-color: white;
+    height: 80px;
+    
+}
+
+.content-nav-bar{ 
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    max-width: 1024px;
+    margin: 0px auto;
+    
+}
+
+.logo {
+    width: auto;
+    height: 80px;
+    margin: -1px;
+}
+
+.nav-bar-menu {
+    display: flex;
+    list-style: none;
+    
+}
+
+.nav-bar-menu li {
+    margin: 0px 15px;
+
+}
+
+.nav-bar-menu li a {
+    color: #0A400C;
+    text-decoration: none;
+}
+
+.nav-bar-menu li a:hover {
+    color: #AFE1AF;
+}
+
+.EN {
+    margin-right: 0px !important;
+}
+
+.btn {
+    justify-content: space-between;
+    background-color: #0A400C;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border-color: #0A400C;
+}
+
+.btn1 {
+    background-color: white;
+    color: #0A400C;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border-color: white;
+    margin-right: 0px !important;
+}
+
+.justify-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.lihat {
+    display: flex;
+    margin-top: 20px;
+    background-color: #1E392A;
+    color: white;
+    padding: 7px 15px;
+}
+
+.faq {
+    background-color: #0A400C;
+    color: white;
+    display: flex;
+    border-radius: 9px;
+    border-color: #1E392A;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.card-item {
+    width: 140px; 
+    height: 150px;
+    padding: 16px;  
+    background-color: #0A400C; 
+    color: white;
+    text-align: justify;
+    margin: 0px;
+    margin-bottom: 10px;
+}
+
+.card-item p {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.card-destinasi {
+    width: 210px; 
+    height: 180px;
+    padding: 16px;  
+    background-color: #AEC8A4; 
+    color: #0A400C;
+    text-align: justify;
+    margin: 0px;
+    margin-bottom: 10px;
+}
+
+.card-rekom {
+    width: 210px; 
+    height: 150px;
+    padding: 16px;  
+    background-color: #AEC8A4; 
+    color: #0A400C;
+    text-align: justify;
+    margin: 0px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    text-align: center;
+}
