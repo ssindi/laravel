@@ -19,7 +19,7 @@ class CreateBlog extends CreateRecord
         unset($data['category_id']);
 
         $this->userId = $data['user_id'];
-        $data['author']=$data['user_id'];
+        $data['user']=$data['user_id'];
         unset($data['user_id']);
 
         return $data;

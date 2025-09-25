@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class RelationCategoryBlog extends Model
 {
     use HasFactory;
-      protected $table= 'relation_blog_categorys';
+      
     protected $guarded= [];
 
     public function category(){

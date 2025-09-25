@@ -5,11 +5,12 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BlogResource\Pages;
 use App\Filament\Resources\BlogResource\RelationManagers;
 use App\Models\Blog;
+use App\Models\Category;
+use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Forms\Components\Select;
-use App\Models\Category;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\FileUpload;
@@ -26,7 +27,7 @@ class BlogResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\FileUpload::make('image')
+                FileUpload::make('image')
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('title')
@@ -37,10 +38,8 @@ class BlogResource extends Resource
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
-                Select::make('user_id')
-                    ->label('User')
-                    ->relationship('user', 'name')
-                    ->required(),
+                Select::make('user_id')->label('user')
+                    ->options(User::all()->pluck('name', 'id')),
             ]);
     }
 
@@ -54,10 +53,14 @@ class BlogResource extends Resource
                 Tables\Columns\TextColumn::make('title')
                     ->label('Judul')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('category.name')
+                Tables\Columns\TextColumn::make('category.category.name')
                     ->label('Kategori')
                     ->sortable()
                     ->searchable(),
+                Tables\Columns\TextColumn::make('user.user.name')
+                    ->label('Author')
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('description')
                     ->label('Deskripsi')
                     ->searchable(),
