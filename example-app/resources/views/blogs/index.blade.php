@@ -68,6 +68,12 @@
     <!-- KONTEN BLOG -->
     <section class="w-full py-20 bg-white">
         <div class="max-w-5xl mx-auto px-6 text-center">
+            <!-- Tombol Kembali -->
+            <div class="flex mb-6">
+                <a href="{{ route('index') }}"
+                    class="w-auto px-4 h-10 flex items-center justify-center border rounded-lg bg-[#AEC8A4] text-[#0A400C] font-semibold hover:opacity-80"><i class="ph ph-arrow-left mr-1"></i> Kembali
+                </a>
+            </div>
             <div class=" bg-[#AEC8A4] rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-6">
                 <!-- Gambar -->
                 <img src="{{ asset('assets/image/makanan1.png') }}" alt="Mie Gomak" class="w-full md:w-1/3 h-64 object-cover rounded-lg shadow">
@@ -167,4 +173,5 @@
                 </div>
     </section>
 </body>
+
 </html>
