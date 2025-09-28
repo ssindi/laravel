@@ -74,21 +74,29 @@
                     class="w-auto px-4 h-10 flex items-center justify-center border rounded-lg bg-[#AEC8A4] text-[#0A400C] font-semibold hover:opacity-80"><i class="ph ph-arrow-left mr-1"></i> Kembali
                 </a>
             </div>
+            
+            @foreach($blogs as $blog)
             <div class=" bg-[#AEC8A4] rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-6">
                 <!-- Gambar -->
-                <img src="{{ asset('assets/image/makanan1.png') }}" alt="Mie Gomak" class="w-full md:w-1/3 h-64 object-cover rounded-lg shadow">
+                <img src="{{ asset('storage/' . $blog->image) }}" alt="{{$blog->title}}" class="w-full md:w-1/3 h-64 object-cover rounded-lg shadow">
 
                 <!-- Deskripsi -->
                 <div class="flex-1 text-left">
-                    <h2 class="text-xl font-bold text-[#0A400C] mb-2 ">Ramen Klasik dengan Sentuhan Modern</h2>
-                    <p class="text-sm text-gray-600 font-semibold mb-4">Makanan</p>
+                    <h2 class="text-xl font-bold text-[#0A400C] mb-2 ">{{$blog->title}}</h2>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">{{ $blog->first()->category->first()->category->name }}</p>
                     <p class="text-[#0A400C] text-justify">
-                        Ramen ini hadir dengan kuah kaldu tulang ayam yang dimasak selama berjam-jam hingga menghasilkan rasa gurih yang kaya dan mendalam. Dipadukan dengan mie kenyal buatan tangan, potongan chashu (daging babi/ayam panggang), telur setengah matang dengan kuning yang lembut, serta topping jagung manis dan nori yang menambah cita rasa. Penyajian menggunakan mangkuk berwarna hitam matte dengan sentuhan garnish daun bawang segar dan taburan biji wijen, memberikan kesan elegan namun tetap menggugah selera.
+                        {{$blog->description}}
                     </p>
                 </div>
             </div>
+            @endforeach
 
             <!-- PAGINATION -->
+            <div class="mt-8">
+                {{$blogs->links()}}
+            </div>
+
+            <!-- PAGINATION
             <div class="flex justify-center items-center mt-8 space-x-2">
                 <a href="#" class="w-10 h-10 flex items-center justify-center border rounded-lg bg-[#AEC8A4] hover:opacity-80">
                     <i class="ph ph-caret-left"></i>
@@ -99,7 +107,7 @@
                 <a href="#" class="w-10 h-10 flex items-center justify-center border rounded-lg bg-[#AEC8A4] hover:opacity-80">
                     <i class="ph ph-caret-right"></i>
                 </a>
-            </div>
+            </div> -->
         </div>
     </section>
 

@@ -9,7 +9,8 @@ class BlogController extends Controller
 {
     public function index()
     {
-        $blogs=Blog::all();
+        $blogs=Blog::latest()->with('category.category')->paginate(5);
+        
         return view('blogs.index', compact('blogs'));
     }
 

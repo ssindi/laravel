@@ -34,12 +34,14 @@ class BlogResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Select::make('category_id')->label('Kategori')
-                    ->options(Category::all()->pluck('name', 'id')),
+                    ->options(Category::all()->pluck('name', 'id'))
+                    ->required(),
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
                 Select::make('user_id')->label('user')
-                    ->options(User::all()->pluck('name', 'id')),
+                    ->options(User::all()->pluck('name', 'id'))
+                    ->required(),
             ]);
     }
 
