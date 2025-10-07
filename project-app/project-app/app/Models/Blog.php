@@ -19,5 +19,4 @@ class Blog extends Model
     public function user(){
         return $this->hasMany(RelationBlogUser::class);
     }
-
 }

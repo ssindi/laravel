@@ -55,6 +55,10 @@ class BlogResource extends Resource
                 Tables\Columns\TextColumn::make('title')
                     ->label('Judul')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('description')
+                    ->label('Deskripsi')
+                    ->limit(50)
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('category.category.name')
                     ->label('Kategori')
                     ->sortable()
@@ -63,9 +67,6 @@ class BlogResource extends Resource
                     ->label('Author')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('description')
-                    ->label('Deskripsi')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -14,20 +14,50 @@
 </head>
 <body class="font-body bg-white-50">
     <!-- Navbar -->
-    <nav class="fixed top-0 z-50 bg-[white] w-full h-[80px] flex items-center shadow-md">
-        <div class="max-w-5xl mx-auto px-6 text-center w-full flex justify-between items-center px-6">
+    <nav class="fixed top-0 z-50 bg-white w-full h-[80px] flex items-center shadow-md">
+        <div class="max-w-5xl mx-auto px-6 w-full flex justify-between items-center">
+
             <!-- Logo -->
             <div class="flex items-center h-full">
-                <img class="h-15" src="assets/image/logo2.png" alt="Logo asiaheritage">
+                <img class="h-12" src="assets/image/logo2.png" alt="Logo asiaheritage">
             </div>
-            <!-- Menu -->
-            <ul class="flex space-x-6 items-center">
-                <li><a href="{{ route('index') }}" class="text-[#0A400C] hover:text-[#AFE1AF]">Beranda</a></li>
-                <li><a href="{{ route('tentang') }}" class="text-[#0A400C] hover:text-[#AFE1AF]">Tentang</a></li>
-                <li><a href="{{ route('kontak') }}" class="text-[#0A400C] hover:text-[#AFE1AF]">Kontak</a></li>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6 items-center font-medium">
+                <li><a href="{{ route('index') }}" class="hover:text-green-700">Beranda</a></li>
+                <li><a href="{{ route('blog.index') }}" class="hover:text-green-700">Blog</a></li>
+                <li><a href="{{ route('tentang') }}" class="hover:text-green-700">Tentang</a></li>
+                <li><a href="{{ route('kontak') }}" class="hover:text-green-700">Kontak</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger -->
+            <button id="menu-btn" class="md:hidden flex flex-col space-y-1 focus:outline-none">
+                <span class="block w-6 h-0.5 bg-black"></span>
+                <span class="block w-6 h-0.5 bg-black"></span>
+                <span class="block w-6 h-0.5 bg-black"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (hidden default) -->
+        <div id="menu" class="hidden md:hidden absolute top-[80px] left-0 w-full bg-white shadow-md">
+            <ul class="flex flex-col space-y-4 py-4 text-center font-medium">
+                <li><a href="{{ route('index') }}" class="hover:text-green-700">Beranda</a></li>
+                <li><a href="{{ route('blog.index') }}" class="hover:text-green-700">Blog</a></li>
+                <li><a href="{{ route('tentang') }}" class="hover:text-green-700">Tentang</a></li>
+                <li><a href="{{ route('kontak') }}" class="hover:text-green-700">Kontak</a></li>
             </ul>
         </div>
-    </nav> 
+    </nav>
+
+    <script>
+        // Toggle menu mobile
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
 
     <!-- Hero Section -->
     <section class="relative w-full h-screen bg-[url('assets/image/background2.png')] bg-cover bg-center flex justify-center items-center">
@@ -52,75 +82,71 @@
     </section>
 
     <!-- Footer -->
-    <section class="w-full py-5 bg-[#AEC8A4]">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <div class="grid grid-cols-4 gap-6">
-                <div class="text-left">
-                    <div>
-                        <span class="text-[#1E392A] text-bold text-2xl">Alamat Kami:</span>
-                    </div>
-                    <div class="flex items-center mb-3">
-                        <div class="h-[1px] w-40 bg-[#1E392A]"></div>
-                        <div class="ml-1 h-px w-10 bg-white"></div>
-                    </div>
-                    <p class=" text-base mb-2">Jl. Yos Sudarso No.KM.12, RW.05, Muara Fajar, Kec. Rumbai, Kota Pekanbaru, Riau 28265</p>
-                    <img src="assets/image/maps.png" alt="maps" class="mb-2">
-                    <p class="text-sm mb-2">Email: asiaheritagepusat@gmail.com </p>
-                    <p class="text-base">Tel: +62-823-2432-8437</p>
-                </div>
+    <footer class="w-full bg-[#AEC8A4] text-white py-5">
+        <div class="container max-w-5xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
 
-                <div class="text-left">
-                    <div>
-                        <span class="text-[#1E392A] text-bold text-2xl">Jelajahi</span>
-                    </div>
-                    <div class="flex items-center mb-3">
-                        <div class="h-[1px] w-40 bg-[#1E392A]"></div>
-                        <div class="ml-1 h-px w-10 bg-white"></div>
-                    </div>
-                    <ul>
-                        <li><a href="{{ route('index') }}" class="text-base hover:text-white">B E R A N D A</a></li>
-                        <li><a href="{{ route('tentang') }}" class="text-base hover:text-white">T E N T A N G</a></li>
-                        <li><a href="{{ route('index') }}" class="text-base hover:text-white">K O N T A K</a></li>
-                    </ul>
+            <!-- Alamat -->
+            <div>
+                <h3 class="text-[#1E392A] text-bold text-2xl">Alamat Kami</h3>
+                <div class="flex items-center mb-3">
+                    <div class="h-[1px] w-40 bg-[#1E392A]"></div>
+                    <div class="ml-1 h-px w-10 bg-white"></div>
                 </div>
+                <p class="text-[#000000] text-base mb-2">Muara Fajar, Kec. Rumbai, Kota Pekanbaru, Riau 28267</p>
+                <img src="assets/image/maps.png" alt="maps" class="mb-2">
+                <p class="text-[#000000] text-base mb-2">Email: asiaheritagepusat@gmail.com </p>
+                <p class="text-[#000000] text-base mb-2">Tel: +62-823-2432-8437</p>
+            </div>
 
-                <div class="text-left">
-                    <div>
-                        <span class="text-[#1E392A] text-bold text-2xl">Jam Kerja:</h4></span>
-                    </div>
-                    <div class="flex items-center mb-3">
-                        <div class="h-[1px] w-40 bg-[#1E392A]"></div>
-                        <div class="ml-1 h-px w-10 bg-white"></div>
-                    </div>
-                    <p class="text-left text-base mb-2">Weekday: 08.00 – 18.00 WIB</p>
-                    <p class="text-left text-base mb-2">Weekend: 08.00 – 18.00 WIB</p>
+            <!-- Navigasi -->
+            <div>
+                <h3 class="text-[#1E392A] text-bold text-2xl">Jelajahi</h3>
+                <div class="flex items-center mb-3">
+                    <div class="h-[1px] w-40 bg-[#1E392A]"></div>
+                    <div class="ml-1 h-px w-10 bg-white"></div>
                 </div>
+                <ul class="text-[#000000]">
+                    <li><a href="{{ route('index') }}" class="text-base hover:text-white">B E R A N D A</a></li>
+                    <li><a href="{{ route('blog.index') }}" class="text-base hover:text-white">B L O G</a></li>
+                    <li><a href="{{ route('tentang') }}" class="text-base hover:text-white">T E N T A N G</a></li>
+                    <li><a href="{{ route('kontak') }}" class="text-base hover:text-white">K O N T A K</a></li>
+                </ul>
+            </div>
 
-                <div class="text-left">
-                    <div>
-                        <span class="text-[#1E392A] text-bold text-2xl">Media Sosial:</h4></span>
-                    </div>
-                    <div class="flex items-center mb-3">
-                        <div class="h-[1px] w-40 bg-[#1E392A]"></div>
-                        <div class="ml-1 h-px w-10 bg-white"></div>
-                    </div>
-                    <div class="flex justify-center items-center mt-2 space-x-5">
-                        <div class="h-[50px] w-[50px] bg-[#1E392A] shadow-md flex justify-center items-center cursor-pointer hover:bg-[#2E8B57] hover:text-[#AEC8A4]">
-                            <i class="ph ph-facebook-logo text-2xl text-white/90"></i>
-                        </div>
-                        <div class="h-[50px] w-[50px] bg-[#1E392A] shadow-md flex justify-center items-center cursor-pointer hover:bg-[#2E8B57] hover:text-[#AEC8A4]">
-                            <i class="ph ph-instagram-logo text-2xl text-white/90"></i>
-                        </div>
-                        <div class="h-[50px] w-[50px] bg-[#1E392A] shadow-md flex justify-center items-center cursor-pointer hover:bg-[#2E8B57] hover:text-[#AEC8A4]">
-                            <i class="ph ph-tiktok-logo text-2xl text-white/90"></i>
-                        </div>
-                        <div class="h-[50px] w-[50px] bg-[#1E392A] shadow-md flex justify-center items-center cursor-pointer hover:bg-[#2E8B57] hover:text-[#AEC8A4]">
-                            <i class="ph ph-whatsapp-logo text-2xl text-white/90"></i>
-                        </div>
-                    </div>
+            <!-- Jam Kerja -->
+            <div>
+                <h3 class="text-[#1E392A] text-bold text-2xl">Jam Kerja</h3>
+                <div class="flex items-center mb-3">
+                    <div class="h-[1px] w-40 bg-[#1E392A]"></div>
+                    <div class="ml-1 h-px w-10 bg-white"></div>
+                </div>
+                <p class="text-[#000000] text-left text-base mb-2">Weekday: 08.00 – 18.00 WIB</p>
+                <p class="text-[#000000] text-left text-base mb-2">Weekend: 08.00 – 18.00 WIB</p>
+            </div>
+
+            <!-- Media Sosial -->
+            <div>
+                <h3 class="text-[#1E392A] text-bold text-2xl">Media Sosial</h3>
+                <div class="flex items-center mb-3">
+                    <div class="h-[1px] w-40 bg-[#1E392A]"></div>
+                    <div class="ml-1 h-px w-10 bg-white"></div>
+                </div>
+                <div class="flex justify-between items-center space-x-3">
+                    <a href="#" class="bg-[#1E392A] p-2 rounded-md hover:bg-[#2E8B57]">
+                        <i class="ph ph-facebook-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="bg-[#1E392A] p-2 rounded-md hover:bg-[#2E8B57]">
+                        <i class="ph ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="bg-[#1E392A] p-2 rounded-md hover:bg-[#2E8B57]">
+                        <i class="ph ph-tiktok-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="bg-[#1E392A] p-2 rounded-md hover:bg-[#2E8B57]">
+                        <i class="ph ph-whatsapp-logo text-xl"></i>
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
 </html>
