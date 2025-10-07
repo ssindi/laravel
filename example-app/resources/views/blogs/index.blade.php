@@ -19,7 +19,7 @@
                 <button type="submit" style="display: inline-block" onclick="return confirm('Are you sure you want to delete this blog?');">
                     Delete
                 </button>
-        </form>
+                </form>
             </li>
         <?php } ?>
     </ul>

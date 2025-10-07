@@ -39,7 +39,7 @@ class BlogResource extends Resource
                 Forms\Components\Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
-                Select::make('user_id')->label('user')
+                Select::make('user_id')->label('Author')
                     ->options(User::all()->pluck('name', 'id'))
                     ->required(),
             ]);
@@ -50,7 +50,7 @@ class BlogResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
-                    ->label('image')
+                    ->label('Image')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Judul')

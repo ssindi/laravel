@@ -124,9 +124,9 @@
                         <div class="ml-1 h-px w-10 bg-white"></div>
                     </div>
                     <ul>
-                        <li><a href="#" class="text-base hover:text-white">B E R A N D A</a></li>
-                        <li><a href="#" class="text-base hover:text-white">T E N T A N G</a></li>
-                        <li><a href="#" class="text-base hover:text-white">K O N T A K</a></li>
+                        <li><a href="{{ route('index') }}" class="text-base hover:text-white">B E R A N D A</a></li>
+                        <li><a href="{{ route('tentang') }}" class="text-base hover:text-white">T E N T A N G</a></li>
+                        <li><a href="{{ route('kontak') }}" class="text-base hover:text-white">K O N T A K</a></li>
                     </ul>
                 </div>
 

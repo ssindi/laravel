@@ -76,7 +76,7 @@
             </div>
             
             @foreach($blogs as $blog)
-            <div class=" bg-[#AEC8A4] rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-6">
+            <div class=" bg-[#AEC8A4] rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-6 mb-8">
                 <!-- Gambar -->
                 <img src="{{ asset('storage/' . $blog->image) }}" alt="{{$blog->title}}" class="w-full md:w-1/3 h-64 object-cover rounded-lg shadow">
 
@@ -92,7 +92,7 @@
             @endforeach
 
             <!-- PAGINATION -->
-            <div class="mt-8">
+            <div class="mt-8 flex justify-center items-center">
                 {{$blogs->links()}}
             </div>
 
@@ -138,9 +138,9 @@
                         <div class="ml-1 h-px w-10 bg-white"></div>
                     </div>
                     <ul>
-                        <li><a href="#" class="text-base hover:text-white">B E R A N D A</a></li>
-                        <li><a href="#" class="text-base hover:text-white">T E N T A N G</a></li>
-                        <li><a href="#" class="text-base hover:text-white">K O N T A K</a></li>
+                        <li><a href="{{ route('index') }}" class="text-base hover:text-white">B E R A N D A</a></li>
+                        <li><a href="{{ route('tentang') }}" class="text-base hover:text-white">T E N T A N G</a></li>
+                        <li><a href="{{ route('kontak') }}" class="text-base hover:text-white">K O N T A K</a></li>
                     </ul>
                 </div>
 
