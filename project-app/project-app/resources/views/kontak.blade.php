@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +18,7 @@
         }
     </style>
 </head>
+
 <body class="font-body bg-white-50">
     <!-- Navbar -->
     <nav class="fixed top-0 z-50 bg-white w-full h-[80px] flex items-center shadow-md">
@@ -62,7 +64,7 @@
         btn.addEventListener('click', () => {
             menu.classList.toggle('hidden');
         });
-    </script> 
+    </script>
 
     <!-- Hero Section -->
     <section class="relative w-full h-screen bg-[url('assets/image/background2.png')] bg-cover bg-center flex justify-center items-center">
@@ -87,9 +89,13 @@
                         <p>Terhubung dengan kami</p>
                     </div>
                     <div class="space-y-3 text-base text-[#0A400C]">
-                        <div class="flex items-center space-x-2">
-                            <i class="ph ph-whatsapp-logo text-xl"></i>
-                            <p>Chat kami di Whatsapp</p>
+                        <div class="media-sosial">
+                            <a href="https://wa.me/6281949001159?text={{ urlencode('Halo, saya ingin bertanya tentang Asia Heritage Pekanbaru.') }}"
+                                target="_blank"
+                                class="flex items-center space-x-2">
+                                <i class="ph ph-whatsapp-logo text-xl"></i>
+                                <p>Chat kami di Whatsapp</p>
+                            </a>
                         </div>
                         <div class="flex items-center space-x-2">
                             <i class="ph ph-facebook-logo text-xl"></i>
@@ -102,26 +108,27 @@
                     </div>
                 </div>
                 <div>
-                    <form action="#" method="POST" class="space-y-4">
+                    <form action="{{ route('kontak.store') }}" method="POST" class="space-y-4">
+                        @csrf
                         <div>
-                            <label class="block text-sm font-semibold text-[#1E392A]">Nama</label>
-                            <input 
-                                type="text" 
+                            <label for="nama" class="block text-sm font-semibold text-[#1E392A]">Nama</label>
+                            <input
+                                type="text" id="nama" name="nama"
                                 placeholder="Siapa Pengirim Email ini"
                                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-semibold text-[#1E392A]">Email</label>
-                            <input 
-                                type="text" 
+                            <label for="email" class="block text-sm font-semibold text-[#1E392A]">Email</label>
+                            <input
+                                type="email" id="email" name="email"
                                 placeholder="Email ini"
                                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-[#1E392A]">Pesan</label>
-                            <textarea rows="4" placeholder="Tulis pesan kamu di sini..." 
-                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400"></textarea>
+                            <label for="pesan" class="block text-sm font-semibold text-[#1E392A]">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan kamu di sini..."
+                                class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-[#1E392A] text-white text-lg font-semibold px-6 py-4 rounded-lg hover:bg-green-700">
                             Kirim Pesan
@@ -200,4 +207,5 @@
         </div>
     </footer>
 </body>
+
 </html>

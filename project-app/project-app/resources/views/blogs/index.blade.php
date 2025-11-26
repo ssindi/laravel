@@ -76,7 +76,7 @@
                     class="w-auto px-4 h-10 flex items-center justify-center border rounded-lg bg-[#AEC8A4] text-[#0A400C] font-semibold hover:opacity-80"><i class="ph ph-arrow-left mr-1"></i> Kembali
                 </a>
             </div>
-            
+
             @foreach($blogs as $blog)
             <div class=" bg-[#AEC8A4] rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-6 mb-8">
                 <!-- Gambar -->
@@ -85,7 +85,14 @@
                 <!-- Deskripsi -->
                 <div class="flex-1 text-left">
                     <h2 class="text-xl font-bold text-[#0A400C] mb-2 ">{{$blog->title}}</h2>
-                    <p class="text-sm text-gray-600 font-semibold mb-4">{{ $blog->first()->category->first()->category->name }}</p>
+                    <p class="text-sm text-gray-600 font-semibold mb-4"> 
+                        @foreach($blog->category as $relation)
+                        {{ $relation->category->name }}
+                        @if (!$loop->last)
+                        ,
+                        @endif
+                    @endforeach
+                    </p>
                     <p class="text-[#0A400C] text-justify">
                         {{$blog->description}}
                     </p>
@@ -168,4 +175,5 @@
         </div>
     </footer>
 </body>
+
 </html>

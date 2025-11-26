@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CarakerjaPostController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GeminiController;
 use App\Models\CarakerjaPost;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -30,3 +32,8 @@ Route::get('/storage-link', function () {
         'output'  => Artisan::output(),
     ]);
 })->name('storage.link');
+
+Route::post('/kontak', [ContactController::class, 'store'])->name('kontak.store');
+
+Route::get('/chat', [GeminiController::class, 'index'])->name('gemini.index');
+Route::post('/chat/ask', [GeminiController::class, 'ask'])->name('gemini.ask');
